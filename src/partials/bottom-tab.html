@@ -1,0 +1,19 @@
+      <!-- ==================== APP BOTTOM TAB BAR ==================== -->
+      <nav id="bottom-tab-bar" aria-label="Main navigation" class="hidden grid grid-cols-4 bg-white border-t border-slate-200 text-slate-400 text-[10px] font-medium z-20 shrink-0">
+        <button onclick="switchScreen('home')" id="tab-home" aria-current="page" class="tab-item flex h-16 flex-col items-center justify-center gap-1 text-brand-600">
+          <i aria-hidden="true" class="fa-solid fa-house text-base"></i>
+          <span>Home</span>
+        </button>
+        <button onclick="switchScreen('bills')" id="tab-bills" class="tab-item flex h-16 flex-col items-center justify-center gap-1 hover:text-brand-600 transition">
+          <i aria-hidden="true" class="fa-solid fa-file-invoice text-base"></i>
+          <span>Bills</span>
+        </button>
+        <button onclick="switchScreen('contacts')" id="tab-contacts" class="tab-item flex h-16 flex-col items-center justify-center gap-1 hover:text-brand-600 transition">
+          <i aria-hidden="true" class="fa-solid fa-users text-base"></i>
+          <span>Contacts</span>
+        </button>
+        <button onclick="switchScreen('accounts')" id="tab-accounts" class="tab-item flex h-16 flex-col items-center justify-center gap-1 hover:text-brand-600 transition">
+          <i aria-hidden="true" class="fa-solid fa-user text-base"></i>
+          <span>Profile</span>
+        </button>
+      </nav>

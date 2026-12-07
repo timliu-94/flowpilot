@@ -1,0 +1,157 @@
+        <!-- ==================== PAGE 2: Home dashboard (HOME) ==================== -->
+        <div id="page-home" class="app-page hidden flex-1 flex flex-col overflow-y-auto no-scrollbar">
+          <!-- Header Bar -->
+          <div class="px-5 py-3 bg-white border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-lg fp-logo flex items-center justify-center shrink-0"><span class="fp-mark text-[13px]" aria-hidden="true"></span></div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-cyan-700 fp-wordmark">FLOWPILOT</div>
+                <div class="flex items-center space-x-1 font-bold text-slate-800 text-sm truncate">
+                  <span id="current-company">Workspace</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="switchScreen('reminders')" aria-label="View reminders" title="View reminders" class="relative text-slate-600 hover:text-brand-600 transition-colors">
+              <i class="fa-regular fa-bell text-lg"></i>
+              <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <!-- Compact ERP-style Time Filter -->
+            <section class="filter-shell p-2.5 space-y-2" aria-label="Dashboard date range">
+              <div class="filter-shell-header">
+                <div class="filter-shell-title">
+                  <i class="fa-regular fa-calendar"></i>
+                  <span>Date range</span>
+                </div>
+                <span id="active-range-label" class="text-[10px] text-slate-400">Last 7 days</span>
+              </div>
+              <div id="home-time-filters" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Date range presets">
+                <span class="shrink-0 text-[10px] text-slate-400">Presets</span>
+                <button type="button" data-range="today" aria-selected="false" class="time-filter rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-600">Today</button>
+                <button type="button" data-range="7d" aria-selected="true" class="time-filter is-active rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-600">Last 7 days</button>
+                <button type="button" data-range="month" aria-selected="false" class="time-filter rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-600">This month</button>
+                <button type="button" data-range="3m" aria-selected="false" class="time-filter rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-600">Last 3 months</button>
+                <button type="button" data-range="1y" aria-selected="false" class="time-filter rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-600">Last year</button>
+              </div>
+              <div id="custom-date-range" class="flex items-center gap-1.5">
+                <span class="shrink-0 text-[10px] text-slate-400">Custom</span>
+                <input id="custom-start-date" type="date" class="filter-control min-w-0 flex-1 px-2 py-1 text-[10px]">
+                <span class="shrink-0 text-[10px] text-slate-300">~</span>
+                <input id="custom-end-date" type="date" class="filter-control min-w-0 flex-1 px-2 py-1 text-[10px]">
+              </div>
+            </section>
+
+            <label class="flex items-center justify-end gap-2 text-xs text-slate-600">
+              Reporting currency
+              <select id="home-currency" class="filter-control rounded-lg px-2 py-1"><option value="CNY">CNY</option></select>
+            </label>
+
+            <!-- Financial Summary Cards -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" aria-pressed="false" data-metric="income" class="metric-card text-left bg-white p-2 rounded-xl border border-slate-100 shadow-sm cursor-pointer transition hover:border-brand-300">
+                <span class="text-[10px] text-slate-400 block mb-1">Income</span>
+                <span class="text-[12px] font-bold text-slate-800 block break-words">CNY 0</span>
+                <span class="text-[9px] text-emerald-600 mt-1 block">↑ 12%</span>
+              </button>
+              <button type="button" aria-pressed="false" data-metric="expense" class="metric-card text-left bg-white p-2 rounded-xl border border-slate-100 shadow-sm cursor-pointer transition hover:border-brand-300">
+                <span class="text-[10px] text-slate-400 block mb-1">Expenses</span>
+                <span class="text-[12px] font-bold text-slate-800 block break-words">CNY 0</span>
+                <span class="text-[9px] text-red-500 mt-1 block">↑ 8%</span>
+              </button>
+              <button type="button" aria-pressed="false" data-metric="receivable" class="metric-card text-left bg-white p-2 rounded-xl border border-slate-100 shadow-sm cursor-pointer transition hover:border-blue-300">
+                <span class="text-[10px] text-slate-400 block mb-1">Receivables</span>
+                <span class="text-[12px] font-bold text-slate-800 block break-words">CNY 0</span>
+                <span class="text-[9px] text-blue-600 mt-1 block">To collect</span>
+              </button>
+              <button type="button" aria-pressed="false" data-metric="payable" class="metric-card text-left bg-white p-2 rounded-xl border border-slate-100 shadow-sm cursor-pointer transition hover:border-amber-300">
+                <span class="text-[10px] text-slate-400 block mb-1">Payables</span>
+                <span class="text-[12px] font-bold text-slate-800 block break-words">CNY 0</span>
+                <span class="text-[9px] text-amber-600 mt-1 block">To pay</span>
+              </button>
+            </div>
+
+            <!-- Category Distribution Donut Chart Card -->
+            <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="flex justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-800">By category</h3>
+                <span class="text-[9px] text-slate-400">By amount</span>
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <!-- SVG Donut Chart -->
+                <div class="relative w-16 h-16 shrink-0">
+                  <svg id="home-category-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                    <path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/>
+                    <path id="category-ring" stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span id="category-total" class="text-[10px] font-bold text-slate-700">0</span>
+                    <span id="category-caption" class="text-[9px] text-slate-400">Income</span>
+                  </div>
+                </div>
+                <!-- Legend -->
+                <div id="category-legend" class="space-y-1 text-[9px]"></div>
+              </div>
+            </div>
+
+            <!-- Category Historical Trend -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-800">Trends by category</h3>
+                <div class="flex items-center rounded-lg bg-slate-100 p-0.5 text-[9px]" role="group" aria-label="Category trend view">
+                  <button type="button" data-chart="category" data-trend-mode="aggregate" aria-pressed="false" class="chart-mode rounded-md px-2 py-0.5 text-slate-500">Total</button>
+                  <button type="button" data-chart="category" data-trend-mode="dimension" aria-pressed="true" class="chart-mode is-active rounded-md px-2 py-0.5 text-slate-500">Breakdown</button>
+                </div>
+              </div>
+              <div id="category-trend-filter-panel" class="hidden filter-shell p-2.5 mb-2">
+                <div id="category-trend-filter-options" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+              <div id="category-trend-legend" class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]"></div>
+              <div class="text-[10px] text-slate-400 mb-2">Amounts in thousands</div>
+              <div class="h-28 w-full relative flex flex-col">
+                <svg id="category-trend-chart" class="w-full flex-1 min-h-0" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                <div id="category-trend-axis-labels" class="mt-1 flex h-4 shrink-0 items-center justify-between text-[9px] text-slate-400"></div>
+              </div>
+            </div>
+
+            <!-- Counterparty Distribution -->
+            <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="flex justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-800">By contact</h3>
+                <span class="text-[9px] text-slate-400">Current metric</span>
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <div class="relative w-16 h-16 shrink-0">
+                  <svg id="home-counterparty-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                    <path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/>
+                    <path id="counterparty-ring" stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/>
+                  </svg>
+                  <span id="counterparty-total" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-700">Contact</span>
+                </div>
+                <div id="counterparty-legend" class="space-y-1 text-[9px]"></div>
+              </div>
+            </div>
+
+            <!-- Counterparty Historical Trend -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-800">Trends by contact</h3>
+                <div class="flex items-center rounded-lg bg-slate-100 p-0.5 text-[9px]" role="group" aria-label="Contact trend view">
+                  <button type="button" data-chart="counterparty" data-trend-mode="aggregate" aria-pressed="false" class="chart-mode rounded-md px-2 py-0.5 text-slate-500">Total</button>
+                  <button type="button" data-chart="counterparty" data-trend-mode="dimension" aria-pressed="true" class="chart-mode is-active rounded-md px-2 py-0.5 text-slate-500">Breakdown</button>
+                </div>
+              </div>
+              <div id="counterparty-trend-filter-panel" class="hidden filter-shell p-2.5 mb-2">
+                <div id="counterparty-trend-filter-options" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+              <div id="counterparty-trend-legend" class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]"></div>
+              <div class="text-[10px] text-slate-400 mb-2">Amounts in thousands</div>
+              <div class="h-28 w-full relative flex flex-col">
+                <svg id="counterparty-trend-chart" class="w-full flex-1 min-h-0" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                <div id="counterparty-trend-axis-labels" class="mt-1 flex h-4 shrink-0 items-center justify-between text-[9px] text-slate-400"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>

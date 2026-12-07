@@ -1,0 +1,92 @@
+        <!-- ==================== Create or edit a bill ==================== -->
+        <div id="page-bill-form" class="app-page hidden flex-1 flex flex-col overflow-y-auto no-scrollbar pb-8">
+          <div class="px-4 py-3 bg-white border-b border-slate-100 sticky top-0 z-10 flex items-center justify-between">
+            <button type="button" onclick="closeBillForm()" aria-label="Back" class="p-1 text-slate-600 hover:text-slate-900"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+            <h2 id="bill-form-title" class="text-base font-bold text-slate-800">New receivable</h2>
+            <span id="bill-form-direction-badge" class="shrink-0 text-right text-[10px] font-semibold text-brand-600">Receivable</span>
+          </div>
+          <form id="bill-form" onsubmit="saveBillForm(event)" class="p-4 space-y-4">
+            <section class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+              <h3 class="text-xs font-bold text-slate-800">General information</h3>
+              <div>
+                <label class="text-[11px] text-slate-500 font-medium">Bill direction <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-2 gap-2 mt-1.5 rounded-xl bg-slate-100 p-1">
+                  <button id="bill-direction-receivable" type="button" onclick="setBillFormDirection('receivable')" class="rounded-lg py-2 text-xs font-medium text-slate-500">Receivable</button>
+                  <button id="bill-direction-payable" type="button" onclick="setBillFormDirection('payable')" class="rounded-lg py-2 text-xs font-medium text-slate-500">Payable</button>
+                </div>
+              </div>
+              <label class="block text-[11px] text-slate-500 font-medium">Contact <span class="text-red-500">*</span>
+                <input id="bill-counterparty" list="bill-counterparty-options" required placeholder="Select or enter a contact" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500 focus:bg-white">
+                <datalist id="bill-counterparty-options"></datalist>
+              </label>
+              <label class="block text-[11px] text-slate-500 font-medium">Description <span class="text-red-500">*</span>
+                <input id="bill-subject" required maxlength="80" placeholder="For example, project fees, purchases or rent" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500 focus:bg-white">
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block text-[11px] text-slate-500 font-medium">Bill amount <span class="text-red-500">*</span>
+                  <input id="bill-target-amount" required inputmode="decimal" placeholder="0.00" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 outline-none focus:border-brand-500 focus:bg-white">
+                </label>
+                <label class="block text-[11px] text-slate-500 font-medium">Currency <span class="text-red-500">*</span>
+                  <select id="bill-currency" required class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500 focus:bg-white">
+                    <option value="CNY">CNY · Chinese yuan</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP British pound</option><option value="JPY">JPY Japanese yen</option>
+                  </select>
+                </label>
+              </div>
+              <label class="block text-[11px] text-slate-500 font-medium">Due date
+                <input id="bill-due-date" type="date" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500 focus:bg-white">
+              </label>
+            </section>
+
+            <section class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+              <h3 class="text-xs font-bold text-slate-800">Additional details</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block text-[11px] text-slate-500 font-medium">Category
+                  <select id="bill-category" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500">
+                    <option value="">Uncategorized</option><option>Sales revenue</option><option>Service revenue</option><option>Purchasing expenses</option><option>Operating expenses</option><option>Rent</option><option>Other</option>
+                  </select>
+                </label>
+                <label class="block text-[11px] text-slate-500 font-medium">Expected payment method
+                  <select id="bill-payment-method" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500">
+                    <option value="">Unspecified</option><option>Bank transfer</option><option>Cash</option><option>Alipay</option><option>WeChat Pay</option><option>Other</option>
+                  </select>
+                </label>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-500 font-medium">Tags (select all that apply)</span>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  <label class="cursor-pointer rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-600"><input type="checkbox" name="bill-tag" value="Project" class="hidden">Project</label>
+                  <label class="cursor-pointer rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-600"><input type="checkbox" name="bill-tag" value="Purchasing" class="hidden">Purchasing</label>
+                  <label class="cursor-pointer rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-600"><input type="checkbox" name="bill-tag" value="Production" class="hidden">Production</label>
+                  <label class="cursor-pointer rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-600"><input type="checkbox" name="bill-tag" value="Operations" class="hidden">Operations</label>
+                  <label class="cursor-pointer rounded-full border border-slate-200 px-3 py-1.5 text-[10px] text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-600"><input type="checkbox" name="bill-tag" value="Services" class="hidden">Services</label>
+                </div>
+              </div>
+              <label class="block text-[11px] text-slate-500 font-medium">Notes
+                <textarea id="bill-remark" rows="3" maxlength="500" placeholder="Add contract details or payment terms" class="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-normal text-slate-800 outline-none focus:border-brand-500 focus:bg-white"></textarea>
+              </label>
+            </section>
+
+            <section class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between"><h3 class="text-xs font-bold text-slate-800">Reminders</h3><span class="text-[9px] text-slate-400">Multiple reminders allowed</span></div>
+              <div class="flex gap-2">
+                <select id="bill-reminder-type" onchange="toggleCustomReminder()" class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-700 outline-none focus:border-brand-500">
+                  <option value="7d">7 days before due</option><option value="3d">3 days before due</option><option value="0d">On the due date</option><option value="custom">Custom date and time</option>
+                </select>
+                <button type="button" onclick="addBillReminder()" class="shrink-0 rounded-xl border border-brand-500 px-3 text-xs font-medium text-brand-600 hover:bg-brand-50"><i class="fa-solid fa-plus mr-1"></i>Add</button>
+              </div>
+              <input id="bill-reminder-custom" type="datetime-local" class="hidden w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 outline-none focus:border-brand-500">
+              <div id="bill-reminder-list" class="space-y-2"></div>
+            </section>
+
+            <section class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between"><h3 class="text-xs font-bold text-slate-800">Attachments</h3><span class="text-[9px] text-slate-400">Images and PDF, up to 10 MB per file</span></div>
+              <label class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-4 text-slate-400 transition hover:border-brand-400">
+                <i class="fa-solid fa-paperclip text-lg mb-1"></i><span class="text-[10px]">Choose files</span>
+                <input id="bill-attachment-input" type="file" accept="image/*,.pdf" multiple onchange="handleBillAttachments(event)" class="hidden">
+              </label>
+              <div id="bill-attachment-list" class="space-y-2"></div>
+            </section>
+
+            <button id="bill-save-button" type="submit" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm rounded-xl shadow-lg shadow-blue-500/30 transition">Save receivable</button>
+          </form>
+        </div>

@@ -1,0 +1,50 @@
+        <!-- ==================== PAGE 6: Reminder calendar (REMINDERS) ==================== -->
+        <div id="page-reminders" class="app-page hidden flex-1 flex flex-col overflow-y-auto no-scrollbar pb-16">
+          <!-- Top Header -->
+          <div class="px-4 py-3 bg-white border-b border-slate-100 sticky top-0 z-10 flex items-center justify-between">
+            <button type="button" onclick="switchScreen('home')" aria-label="Back to home" title="Back to home" class="text-slate-600 hover:text-slate-900">
+              <i class="fa-solid fa-arrow-left text-sm"></i>
+            </button>
+            <h2 class="text-base font-bold text-slate-800">Reminders</h2>
+            <div class="w-4"></div>
+          </div>
+
+          <div class="p-4 space-y-4">
+            
+            <!-- Calendar Grid View Card -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-start gap-2">
+                <span class="font-bold text-xs text-slate-800 flex items-center">
+                  <button type="button" id="calendar-prev" aria-label="Previous month" class="p-1 -m-1 rounded hover:bg-slate-100"><i class="fa-solid fa-chevron-left text-[10px] text-slate-400"></i></button>
+                  <span class="mx-2 inline-flex items-center gap-1">
+                    <select id="calendar-year-select" aria-label="Select year" class="bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer"></select>
+                    <select id="calendar-month-select" aria-label="Select month" class="bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer"></select>
+                  </span>
+                  <button type="button" id="calendar-next" aria-label="Next month" class="p-1 -m-1 rounded hover:bg-slate-100"><i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i></button>
+                </span>
+                <button type="button" id="calendar-today" aria-label="Go to today" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-brand-200 bg-brand-50 text-[10px] font-semibold text-brand-600 hover:bg-brand-100"><i class="fa-solid fa-location-crosshairs text-[9px]"></i><span>Go to today</span></button>
+              </div>
+              
+              <!-- Days Header -->
+              <div class="grid grid-cols-7 text-center text-[10px] text-slate-400 font-medium">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+
+              <!-- Calendar Days Grid -->
+              <div id="calendar-days" class="grid grid-cols-7 text-center text-xs gap-y-2 pt-1 font-medium text-slate-700" role="grid" aria-label="Calendar dates">
+              </div>
+            </div>
+
+            <!-- Daily Pending Reminders Section -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs px-1">
+                <span id="selected-date-title" class="font-bold text-slate-800">Today's reminders</span>
+                <span id="selected-date-label" class="text-[11px] text-slate-400"></span>
+              </div>
+
+              <div id="reminder-list">
+              </div>
+            </div>
+
+          </div>
+        </div>

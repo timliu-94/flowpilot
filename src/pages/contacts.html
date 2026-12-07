@@ -1,0 +1,43 @@
+        <!-- ==================== PAGE 7: Contact (CONTACTS) ==================== -->
+        <div id="page-contacts" class="app-page hidden flex-1 flex flex-col overflow-y-auto no-scrollbar pb-20">
+          <div class="px-4 py-3 bg-white border-b border-slate-100 sticky top-0 z-10">
+            <h2 class="text-base font-bold text-slate-800">Contact</h2>
+            <p class="text-[10px] text-slate-400 mt-0.5">Manage customers, vendors and partners</p>
+          </div>
+          <div class="p-3.5 space-y-3">
+            <div id="contact-metrics" class="grid grid-cols-3 gap-1.5"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm"><div class="flex justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Contact type</h3><span class="text-[9px] text-slate-400">By count</span></div><div class="flex items-center gap-2"><div class="relative w-16 h-16 shrink-0"><svg id="contact-type-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36"><path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/><path id="contact-type-ring" stroke="#1890ff" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/></svg><span id="contact-type-total" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-700"></span></div><div id="contact-type-legend" class="space-y-1 text-[9px] min-w-0"></div></div></div>
+              <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm"><div class="flex justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Role</h3><span class="text-[9px] text-slate-400">By count</span></div><div class="flex items-center gap-2"><div class="relative w-16 h-16 shrink-0"><svg id="contact-role-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36"><path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/><path id="contact-role-ring" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/></svg><span id="contact-role-total" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-700"></span></div><div id="contact-role-legend" class="space-y-1 text-[9px] min-w-0"></div></div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2"><div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-3"><div class="flex justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">By region</h3><span class="text-[9px] text-slate-400">By count</span></div><div class="flex items-center gap-2"><div class="relative w-16 h-16 shrink-0"><svg id="contact-region-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36"><path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/><path id="contact-region-ring" stroke="#1890ff" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/></svg><span id="contact-region-total" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-700"></span></div><div id="contact-region-legend" class="space-y-1 text-[9px] min-w-0"></div></div></div><div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-3"><div class="flex justify-between mb-2"><h3 class="text-xs font-bold text-slate-800">Country or region</h3><span class="text-[9px] text-slate-400">By count</span></div><div class="flex items-center gap-2"><div class="relative w-16 h-16 shrink-0"><svg id="contact-country-chart" class="w-full h-full -rotate-90" viewBox="0 0 36 36"><path stroke="#f1f5f9" stroke-width="5" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/><path id="contact-country-ring" stroke="#6366f1" stroke-width="5" stroke-linecap="round" fill="none" d="M18 2.1a15.9 15.9 0 1 1 0 31.8 15.9 15.9 0 1 1 0-31.8"/></svg><span id="contact-country-total" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-700"></span></div><div id="contact-country-legend" class="space-y-1 text-[9px] min-w-0"></div></div></div></div>
+            <div class="space-y-2">
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                <input id="contact-search" type="search" placeholder="Search by name, contact person or phone" class="w-full bg-slate-100 rounded-lg pl-8 pr-8 py-2 text-xs outline-none text-slate-700 focus:bg-white focus:ring-1 focus:ring-brand-200">
+                <button id="contact-search-clear" type="button" class="hidden absolute right-2.5 top-2 text-slate-400"><i class="fa-solid fa-xmark text-xs"></i></button>
+              </div>
+              <div class="filter-shell p-2.5 space-y-2">
+                <div class="filter-shell-header">
+                  <div class="filter-shell-title"><i class="fa-solid fa-sliders"></i><span>Filters</span></div>
+                  <button id="contact-filter-reset" type="button" class="filter-reset-link">Reset</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <label class="min-w-0 text-[10px] text-slate-400">Role
+                    <select id="contact-role-filter" class="filter-control mt-1 w-full px-1.5 py-1 text-[10px]"><option value="all">All roles</option><option value="Customer">Customer</option><option value="Vendor">Vendor</option><option value="Customer and vendor">Customer+Vendor</option></select>
+                  </label>
+                  <label class="min-w-0 text-[10px] text-slate-400">Contact type
+                    <select id="contact-type-filter" class="filter-control mt-1 w-full px-1.5 py-1 text-[10px]"><option value="all">All types</option><option value="Company">Company</option><option value="Individual">Individual</option><option value="Other">Other</option></select>
+                  </label>
+                  <label class="min-w-0 text-[10px] text-slate-400">Status
+                    <select id="contact-status-filter" class="filter-control mt-1 w-full px-1.5 py-1 text-[10px]"><option value="all">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-0.5"><span id="contact-list-title" class="text-xs font-bold text-slate-800">Recent contacts</span><span id="contact-result-count" class="text-[10px] text-slate-400"></span></div><div id="contact-result-list" class="h-[22rem] space-y-2 overflow-y-auto pr-1"></div>
+          </div>
+          <button type="button" onclick="openContactForm()" class="floating-add-button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i><span>New contact</span>
+          </button>
+        </div>

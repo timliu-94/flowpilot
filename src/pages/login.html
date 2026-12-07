@@ -1,0 +1,25 @@
+        <div id="page-login" class="app-page absolute inset-0 flex flex-col overflow-y-auto bg-white no-scrollbar">
+          <div class="flex shrink-0 flex-col items-center bg-gradient-to-b from-blue-50 to-white px-6 py-10">
+            <div class="fp-logo mb-4 flex h-20 w-20 items-center justify-center rounded-[24px] text-4xl">
+              <span class="fp-mark" aria-hidden="true"></span>
+            </div>
+            <h1 class="fp-wordmark text-xl font-bold text-slate-800">FlowPilot</h1>
+            <p class="mt-1 text-xs text-slate-500">Small business finance</p>
+          </div>
+          <form id="login-form" method="post" class="mx-auto w-full max-w-sm space-y-4 px-8 pb-8">
+            <h2 id="login-title" class="text-lg font-bold text-slate-800">Sign in</h2>
+            <label class="block space-y-1 text-xs font-medium text-slate-600">
+              <span>Username</span>
+              <input id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-brand-500">
+            </label>
+            <label class="block space-y-1 text-xs font-medium text-slate-600">
+              <span>Password</span>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-brand-500">
+            </label>
+            <p id="login-status" role="status" class="text-xs text-red-600 empty:hidden"></p>
+            <button id="login-submit" type="submit" disabled class="w-full rounded-xl bg-brand-600 py-3.5 text-sm font-medium text-white shadow-lg shadow-blue-600/30 hover:bg-brand-700 disabled:opacity-50">Sign in</button>
+            <button id="login-toggle" type="button" class="w-full py-2 text-sm font-medium text-brand-600">Create an account</button>
+            <button id="login-demo" type="button" class="w-full rounded-xl border border-slate-200 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Try demo with sample data</button>
+            <p class="text-center text-xs text-slate-500">Accounts and data are stored on this device.</p>
+          </form>
+        </div>

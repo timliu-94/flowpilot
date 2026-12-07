@@ -1,0 +1,87 @@
+/* Third-party + webfont imports must precede all other rules. */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .floating-add-button {
+    @apply absolute bottom-4 right-4 z-20 flex items-center space-x-2 rounded-full bg-brand-600 px-4 py-2.5 text-xs font-medium text-white shadow-lg shadow-blue-500/40 transition hover:bg-brand-700;
+  }
+  .detail-header {
+    @apply sticky top-0 z-10 grid grid-cols-[2.75rem_minmax(0,1fr)_5.5rem] items-center border-b border-slate-100 bg-white px-3 py-1;
+  }
+  .detail-header-action {
+    @apply flex h-11 w-11 items-center justify-center rounded-lg text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500;
+  }
+  .detail-header-delete {
+    @apply text-red-500 hover:bg-red-50 hover:text-red-600;
+  }
+}
+
+/* --- App styles migrated verbatim from the former inline <style> block --- */
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333333;
+}
+/* Hide scrollbar for chrome, safari and opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.fp-logo {
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .28);
+}
+.fp-mark { position: relative; width: 1.15em; height: 1.15em; display: inline-block; }
+.fp-mark::before, .fp-mark::after { content: ''; position: absolute; border-radius: 999px; transform: rotate(-35deg); }
+.fp-mark::before { width: .28em; height: .9em; left: .28em; top: .1em; background: #fff; }
+.fp-mark::after { width: .28em; height: .62em; right: .08em; top: .28em; background: #bae6fd; }
+.fp-wordmark { letter-spacing: .08em; }
+:root { color-scheme: light; }
+html, body { overflow: hidden; overscroll-behavior: none; }
+button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button:active { transform: translateY(1px); }
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 40rem;
+  height: 100vh;
+  height: 100dvh;
+  margin-inline: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: white;
+  overflow: hidden;
+}
+.app-page { min-height: 0; }
+#bottom-tab-bar { padding-bottom: env(safe-area-inset-bottom); }
+
+.field-choice { cursor: pointer; transition: color .2s ease; }
+.field-choice:hover { color: #0066ff; }
+.is-selected { background: #0066ff !important; color: white !important; box-shadow: 0 2px 8px rgba(0,102,255,.2); }
+.metric-card, .contact-metric-card { min-height: 72px; pointer-events: auto; position: relative; z-index: 3; touch-action: manipulation; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.metric-card.is-active, .contact-metric-card.is-active { border-color: #0066ff !important; background: #eff6ff !important; box-shadow: 0 0 0 2px rgba(0,102,255,.14), 0 4px 12px rgba(0,102,255,.10); }
+.time-filter, .chart-mode { transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.time-filter.is-active, .chart-mode.is-active { background: #fff !important; color: #0066ff !important; font-weight: 600; box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+
+/* Shared filter language used by the home dashboard and bill list. */
+.filter-shell { border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+.filter-shell-header { display: flex; align-items: center; justify-content: space-between; min-height: 28px; }
+.filter-shell-title { display: inline-flex; align-items: center; gap: 6px; color: #1e293b; font-size: 12px; font-weight: 600; }
+.filter-shell-title i { color: #0066ff; font-size: 11px; }
+.filter-label { color: #94a3b8; font-size: 10px; line-height: 1.25; }
+.filter-control { border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #475569; outline: none; transition: border-color .2s, box-shadow .2s; }
+.filter-control:focus { border-color: #1890ff; box-shadow: 0 0 0 2px rgba(24,144,255,.12); }
+.filter-date-box { border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+.filter-divider { height: 1px; background: #f1f5f9; }
+.filter-reset-link { color: #0066ff; font-size: 11px; font-weight: 500; background: none; border: none; padding: 0; cursor: pointer; }
+.filter-reset-link:hover { text-decoration: underline; }

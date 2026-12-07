@@ -1,0 +1,20 @@
+.gradle/
+.gradle-dist/
+.DS_Store
+**/build/
+local.properties
+.env
+.data/
+*.apk
+/data/flowpilot.sqlite3
+
+# Node / Vite
+node_modules/
+dist/
+
+# Capacitor native build artifacts (keep android/ source, ignore generated)
+android/.gradle/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/

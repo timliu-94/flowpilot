@@ -1,0 +1,24 @@
+        <!-- ==================== PAGE 8: Profile and Accounts (MY ACCOUNTS) ==================== -->
+        <div id="page-accounts" class="app-page hidden flex-1 flex flex-col overflow-y-auto no-scrollbar pb-20">
+          <!-- My Page Header -->
+          <div class="px-4 py-3 bg-white border-b border-slate-100 sticky top-0 z-10 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-800">Profile</h2>
+            <button id="sign-out" type="button" class="px-2 py-1 text-xs font-medium text-brand-600 hover:text-brand-700">Sign out</button>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <section class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-slate-800">Company details</span><span class="text-[10px] text-slate-400">One company is supported.</span></div>
+              <div class="flex gap-2"><input id="company-name-input" class="flex-1 rounded-lg border border-slate-200 px-2 py-2 text-xs outline-none focus:border-brand-500" placeholder="Enter a company name."><button type="button" onclick="saveCompanyName()" class="rounded-lg bg-brand-600 px-3 py-2 text-xs font-medium text-white">Save</button></div>
+            </section>
+            <div class="pt-2">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span id="account-count-label" class="font-bold text-slate-800">Accounts</span>
+              </div>
+              <div id="account-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+          <button type="button" onclick="openAccountForm()" class="floating-add-button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i><span>New account</span>
+          </button>
+        </div>
